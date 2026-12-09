@@ -1,3 +1,8 @@
+// Model Workers AI. Cloudflare ngừng model cũ định kỳ: nếu AI báo "deprecated", chọn model mới tại
+// https://developers.cloudflare.com/workers-ai/models/ rồi sửa 2 dòng dưới (bản "-fast" vẫn được giữ).
+const LLM_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
+const STT_MODEL = "@cf/openai/whisper-large-v3-turbo";
+
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -39,7 +44,7 @@ async function handle(request, env) {
     if (request.method === "POST" && url.pathname === "/api/english/stt") {
       const buf = await request.arrayBuffer();
       if (!buf.byteLength) return Response.json({ text: "" }, { headers: cors });
-      const r = await env.AI.run("@cf/openai/whisper-large-v3-turbo", {
+      const r = await env.AI.run(STT_MODEL, {
         audio: toBase64(buf),
         language: "en",
       });
@@ -56,7 +61,7 @@ Then, if the learner's sentence sounds stiff or textbook, give ONE more natural 
 Also give a one-line tip in Vietnamese explaining the difference.
 Return ONLY valid JSON: {"reply":"...","native_upgrade":"...","tip_vi":"..."}`;
 
-      const ai = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+      const ai = await env.AI.run(LLM_MODEL, {
         messages: [
           { role: "system", content: system },
           ...history.slice(-8),

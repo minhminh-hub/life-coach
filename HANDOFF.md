@@ -7,6 +7,9 @@
 - **Web + API gộp 1 Cloudflare Worker `life-coach`** (`wrangler.toml` ở gốc; code API ở `worker/src/index.js`): phục vụ `dist/` và các route `/api/english/stt` (Whisper), `/api/english/roleplay` (Llama), `/api/audio/<key>` (R2, tuỳ chọn). Deploy tự động từ GitHub (Workers Builds) mỗi lần push `main`.
 - **Audio MP3** (`scripts/english_seed_audio.py`): ĐÃ viết, CHƯA chạy. Khi chưa có MP3 app đọc bằng giọng trình duyệt (en-AU/en-GB nếu máy có).
 
+- **Đã deploy:** https://life-coach.minhminhphotography.workers.dev (Cloudflare Workers Builds nối repo này, push `main` là tự deploy).
+- Lưu ý model AI: `llama-3.1-8b-instruct` gốc đã bị Cloudflare ngừng (30/05/2026), đang dùng `...-fast`. Model đổi tên/ngừng định kỳ, xem `LLM_MODEL` ở đầu `worker/src/index.js`.
+
 ## Quy tắc bắt buộc
 1. Project Supabase này KHÔNG liên quan app bán hàng/nhân sự Minbrew (`minbrew-app` là dữ liệu thật của quán — không bao giờ trỏ vào đó).
 2. Frontend chỉ dùng khoá **anon/publishable** (`.env`). KHÔNG đưa `service_role` key vào frontend hay commit lên Git.
