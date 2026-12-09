@@ -6,8 +6,11 @@ export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_ANON_KEY
 );
 
-// URL Cloudflare Worker (bỏ trống = module dùng chế độ trình duyệt, tính năng AI tắt)
-export const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+// URL API. Bản deploy: cùng domain với web (Worker gộp). Chạy `npm run dev`: để trống = chế độ trình duyệt, AI tắt
+// (đặt VITE_API_URL=https://<domain-đã-deploy> trong .env để thử AI khi dev).
+export const API = (
+  import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "")
+).replace(/\/$/, "");
 
 export function audioSrc(url) {
   if (!url) return null;

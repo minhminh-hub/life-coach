@@ -4,7 +4,7 @@
 - **Khung ứng dụng** (`src/App.jsx`, `src/shell/`): chọn hồ sơ (Minh, Nhung) → trang chủ lưới module → mở module.
 - **Module English** (`src/modules/english/`): ĐÃ xong. Danh sách bài lọc Track/Role → 3 tab (Đọc & Nghe, Chunks + shadowing + SM-2, Roleplay AI).
 - **Database**: Supabase project RIÊNG `english-coach` (ref `osmuejfpaozcgkknndkm`, Singapore; tên project có thể đổi thành Life Coach trong Dashboard). Có `profiles` (dùng chung), `en_lessons`, `en_chunks`, `en_progress`, đã nạp 8 bài, 24 chunks, 2 profile. SQL gốc ở `supabase/migrations/`.
-- **Worker** (`worker/`): ĐÃ viết, CHƯA deploy. Route: `/api/english/stt` (Whisper), `/api/english/roleplay` (Llama), `/api/audio/<key>` (MP3 từ R2).
+- **Web + API gộp 1 Cloudflare Worker `life-coach`** (`wrangler.toml` ở gốc; code API ở `worker/src/index.js`): phục vụ `dist/` và các route `/api/english/stt` (Whisper), `/api/english/roleplay` (Llama), `/api/audio/<key>` (R2, tuỳ chọn). Deploy tự động từ GitHub (Workers Builds) mỗi lần push `main`.
 - **Audio MP3** (`scripts/english_seed_audio.py`): ĐÃ viết, CHƯA chạy. Khi chưa có MP3 app đọc bằng giọng trình duyệt (en-AU/en-GB nếu máy có).
 
 ## Quy tắc bắt buộc
@@ -23,6 +23,7 @@ src/shared/supabase.js            client Supabase, URL Worker (API), audioSrc
 src/modules/index.js              ĐĂNG KÝ MODULE (thêm 1 dòng = thêm 1 thẻ trên Home)
 src/modules/english/              EnglishModule.jsx, components/, lib/ (sm2, speech, tables)
 worker/src/index.js               API chung; route theo module: /api/<module>/...
+wrangler.toml                     cấu hình Worker (assets dist/ + binding AI, R2 tuỳ chọn)
 scripts/english_seed_audio.py     edge-tts → R2 → ghi audio_url
 seed/english/scenarios.json       bài học gốc
 supabase/migrations/, supabase/seed/
@@ -34,13 +35,11 @@ supabase/migrations/, supabase/seed/
 3. Thêm 1 mục vào `src/modules/index.js` (id, name, desc, icon, `lazy(() => import(...))`).
 4. Nếu cần AI/âm thanh: thêm route `/api/fitness/...` trong `worker/src/index.js`.
 
-## Biến môi trường (.env, xem .env.example)
-`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_URL` (URL Worker; trống = chạy chế độ trình duyệt, Roleplay tắt).
-
-## Triển khai
-1. Worker: `cd worker && npx wrangler deploy` (R2 là tuỳ chọn: bật R2 trong Dashboard, tạo bucket `english-coach-audio`, bỏ comment trong wrangler.toml) → URL `https://life-coach-api.<tên>.workers.dev`.
-2. Cloudflare Pages: nối repo GitHub này, build `npm run build`, output `dist`, đặt 3 biến môi trường (`VITE_API_URL` = URL Worker).
-3. (Tuỳ chọn) chạy `scripts/english_seed_audio.py` trên MacBook để có MP3 giọng Úc/Anh.
+## Cấu hình & triển khai
+- Khoá Supabase publishable (công khai) nằm trong `.env.production` (đã commit) và `.env.example` (copy thành `.env` để dev). Không cần đặt biến trong Cloudflare.
+- Bản deploy: API cùng domain với web nên không cần `VITE_API_URL`. Khi `npm run dev`, để trống = chế độ trình duyệt (Roleplay tắt); muốn thử AI khi dev thì đặt `VITE_API_URL` = domain đã deploy.
+- Cloudflare Workers Builds: build `npm run build`, deploy `npx wrangler deploy`, thư mục gốc `/`. Push `main` là tự deploy.
+- R2 (tuỳ chọn, để phát MP3 chuẩn): bật R2 trong Dashboard, tạo bucket `english-coach-audio`, bỏ comment khối `[[r2_buckets]]` trong `wrangler.toml`, rồi chạy `scripts/english_seed_audio.py` trên MacBook.
 
 ## Việc nên làm tiếp (module English)
 1. Thêm 10–20 bài mới cho từng track (đặc biệt Yoga và vai Coffee còn thiếu: Cashier, Consultant).

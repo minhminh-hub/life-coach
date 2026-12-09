@@ -1,6 +1,6 @@
 # Life Coach
 
-App PWA gia đình (React + Vite + Tailwind, Supabase, Cloudflare Workers/R2). Mỗi mảng là một **module** cắm vào khung chung.
+App PWA gia đình (React + Vite + Tailwind, Supabase, Cloudflare Workers/R2). Mỗi mảng là một **module** cắm vào khung chung. Web và API chạy chung trên một Cloudflare Worker.
 
 | Module | Thư mục | Bảng Supabase |
 |---|---|---|
