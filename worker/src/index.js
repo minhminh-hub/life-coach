@@ -22,6 +22,16 @@ function parseJsonLoose(text) {
 
 export default {
   async fetch(request, env) {
+    try {
+      return await handle(request, env);
+    } catch (e) {
+      return Response.json({ error: String(e?.message || e) }, { status: 500, headers: cors });
+    }
+  },
+};
+
+async function handle(request, env) {
+  {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(request.url);
 
@@ -74,5 +84,5 @@ Return ONLY valid JSON: {"reply":"...","native_upgrade":"...","tip_vi":"..."}`;
     }
 
     return new Response("Life Coach API is running", { headers: cors });
-  },
-};
+  }
+}

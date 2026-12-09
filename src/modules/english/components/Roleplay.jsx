@@ -36,12 +36,12 @@ export default function Roleplay({ lesson, profile }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role: `${lesson.role} — ${lesson.context}`, accent, userMessage: t, history }),
       });
-      if (!res.ok) throw new Error();
-      const d = await res.json();
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
       setMessages((m) => [...m, { who: "ai", text: d.reply, upgrade: d.native_upgrade, tip: d.tip_vi }]);
       speak(d.reply, accent, 1);
-    } catch {
-      setError("AI chưa trả lời được, thử lại nhé.");
+    } catch (e) {
+      setError("AI chưa trả lời được, thử lại nhé. (" + (e.message || "lỗi") + ")");
     } finally {
       setBusy(false);
     }
