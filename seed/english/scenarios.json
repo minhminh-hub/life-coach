@@ -1,0 +1,170 @@
+[
+  {
+    "id": "coffee_barista_01",
+    "track": "coffee",
+    "role": "Cashier / Service / Barista",
+    "level": "A2+",
+    "accent_focus": "en-AU",
+    "title_vi": "Đón khách Úc gọi món & tư vấn hạt tại quầy",
+    "context": "Khách Úc vào quán buổi sáng, phân vân giữa house blend và single origin.",
+    "dialogue": [
+      { "speaker": "Barista", "text": "Morning! How's it going? What can I get started for you today?" },
+      { "speaker": "Customer", "text": "Hey mate, doing well thanks. Just wondering what you've got on the hopper today?" },
+      { "speaker": "Barista", "text": "We've got our house blend—super chocolatey and nutty—or a lovely Ethiopian single origin if you fancy something brighter. Having it here or takeaway?" },
+      { "speaker": "Customer", "text": "I'll grab a takeaway oat flat white on the house blend, cheers." },
+      { "speaker": "Barista", "text": "No worries at all. Bear with me a couple of minutes and I'll have that right out for you." }
+    ],
+    "us_comparison": "Ở Mỹ, khách và barista thường nói 'for here or to go?' (thay vì 'having it here or takeaway?') và dùng 'thanks' thay vì 'cheers' hay 'no worries'.",
+    "key_chunks": [
+      { "phrase": "What can I get started for you?", "meaning_vi": "Hôm nay mình dùng món gì ạ?", "native_tip": "Câu mở đầu tự nhiên nhất của barista bản địa thay cho 'What do you want to order?'." },
+      { "phrase": "if you fancy something brighter", "meaning_vi": "nếu bạn thích vị chua thanh/sáng hơn", "native_tip": "'Fancy' là từ rất đặc trưng của Anh-Úc mang nghĩa 'muốn/thích'." },
+      { "phrase": "Bear with me a couple of minutes", "meaning_vi": "Đợi mình một vài phút nhé", "native_tip": "Lịch sự và mềm mại hơn nhiều so với 'Wait for me 2 minutes'." }
+    ]
+  },
+  {
+    "id": "coffee_roaster_01",
+    "track": "coffee",
+    "role": "Roaster / Consultant",
+    "level": "B1",
+    "accent_focus": "en-AU",
+    "title_vi": "Tư vấn hồ sơ rang (Roast Profile) & độ nghỉ hạt cho đối tác B2B",
+    "context": "Anh trao đổi với chủ quán đối tác về mẫu hạt mới rang và thời gian degas.",
+    "dialogue": [
+      { "speaker": "Partner", "text": "We cupped the sample batch this morning—the aroma is unreal, though the finish felt a touch sharp." },
+      { "speaker": "Roaster", "text": "Glad you're liking the aroma! When did you brew it? We only dropped that batch two days ago, so it's still degassing." },
+      { "speaker": "Partner", "text": "Ah, that makes sense. Should we hold off before putting it on espresso?" },
+      { "speaker": "Roaster", "text": "Yeah, I'd give it another week to settle. Once it rests, that sharpness rounds out into a lovely stone-fruit sweetness—works a treat with milk too." }
+    ],
+    "us_comparison": "Người Mỹ hay mô tả thẳng 'high acidity' hoặc 'crisp finish', còn người Anh-Úc hay nói giảm nhẹ như 'a touch sharp' (hơi gắt nhẹ) và khen kiểu 'works a treat' (rất hợp).",
+    "key_chunks": [
+      { "phrase": "dropped that batch two days ago", "meaning_vi": "mới xả mẻ rang đó cách đây 2 ngày", "native_tip": "Trong xưởng rang, 'drop a batch' là thuật ngữ tự nhiên chỉ việc xả hạt ra khỏi trống rang." },
+      { "phrase": "hold off before putting it on espresso", "meaning_vi": "khoan hãy đưa lên máy espresso", "native_tip": "'Hold off' = tạm hoãn lại một chút." },
+      { "phrase": "rounds out into...", "meaning_vi": "dịu lại / tròn vị thành...", "native_tip": "Dùng để mô tả sự biến đổi hương vị sau khi hạt nghỉ." }
+    ]
+  },
+  {
+    "id": "coffee_competitor_01",
+    "track": "coffee",
+    "role": "Competitor",
+    "level": "B1",
+    "accent_focus": "en-GB",
+    "title_vi": "Thuyết trình bài thi pha chế trước Ban Giám Khảo",
+    "context": "Phần mở đầu và mô tả hương vị theo nhiệt độ (nóng - ấm - nguội) khi thi đấu.",
+    "dialogue": [
+      { "speaker": "Competitor", "text": "Good morning, judges. Today I'm excited to share with you a washed Gesha grown at 1,800 metres." },
+      { "speaker": "Competitor", "text": "I've brewed this at a 1-to-15 ratio with 92-degree water to highlight its floral clarity." },
+      { "speaker": "Competitor", "text": "While it's hot, you'll pick up jasmine and bergamot. As the cup cools down, the acidity softens and moves on to a lingering honey finish." },
+      { "speaker": "Competitor", "text": "Please feel free to evaluate the aroma first, and enjoy your coffee." }
+    ],
+    "us_comparison": "Văn phong thi đấu quốc tế khá đồng nhất, nhưng cách nói Anh-Úc hay dùng 'pick up' (cảm nhận được nốt hương) và 'metres / 92-degree' gọn gàng.",
+    "key_chunks": [
+      { "phrase": "you'll pick up jasmine and bergamot", "meaning_vi": "giám khảo sẽ cảm nhận được hương nhài và cam bergamot", "native_tip": "Dùng 'pick up' tự nhiên hơn 'you will smell/taste'." },
+      { "phrase": "As the cup cools down", "meaning_vi": "Khi ly cà phê nguội dần", "native_tip": "Cụm chuyển tiếp bắt buộc trong mọi bài thi sensory." },
+      { "phrase": "a lingering honey finish", "meaning_vi": "hậu vị mật ong kéo dài", "native_tip": "'Lingering' = lưu luyến, kéo dài ở cuống họng." }
+    ]
+  },
+  {
+    "id": "coffee_mentor_01",
+    "track": "coffee",
+    "role": "Mentor / Instructor",
+    "level": "B1",
+    "accent_focus": "en-GB",
+    "title_vi": "Hướng dẫn học viên chỉnh máy xay & sửa lỗi chiết xuất",
+    "context": "Học viên pha shot espresso bị chảy nhanh và có vị chua gắt.",
+    "dialogue": [
+      { "speaker": "Trainee", "text": "This shot pulled in 18 seconds—it looks a bit pale." },
+      { "speaker": "Mentor", "text": "Good eye. Have a quick taste of that—what are you picking up?" },
+      { "speaker": "Trainee", "text": "Quite sour and a little salty." },
+      { "speaker": "Mentor", "text": "Spot on. That's classic under-extraction. Let's tighten up the grind just one notch, tamp level, and see how the next shot behaves." }
+    ],
+    "us_comparison": "Thay vì nói thẳng 'That's wrong, grind finer' kiểu cứng nhắc, mentor Anh-Úc hay dùng 'Good eye' / 'Spot on' (chuẩn đấy) để khen học viên tự nhận ra lỗi trước khi chỉnh.",
+    "key_chunks": [
+      { "phrase": "Spot on", "meaning_vi": "Chuẩn không cần chỉnh / Chính xác", "native_tip": "Từ khen cửa miệng cực phổ biến của người Anh và Úc." },
+      { "phrase": "tighten up the grind just one notch", "meaning_vi": "vặn mịn cỡ xay thêm một nấc nhỏ", "native_tip": "'Tighten up' nghe tự nhiên và giàu hình ảnh hơn 'make it finer'." },
+      { "phrase": "see how the next shot behaves", "meaning_vi": "xem shot tiếp theo chảy thế nào", "native_tip": "Cách nói nhân hóa dòng chảy cà phê rất phổ biến trong giới barista." }
+    ]
+  },
+  {
+    "id": "yoga_coach_01",
+    "track": "yoga",
+    "role": "Yoga Coach",
+    "level": "A2+",
+    "accent_focus": "en-AU",
+    "title_vi": "Hỏi thăm thể trạng & chấn thương trước giờ tập",
+    "context": "Chị hỏi thăm học viên nước ngoài lần đầu đến lớp để điều chỉnh tư thế an toàn.",
+    "dialogue": [
+      { "speaker": "Coach", "text": "Hi there, welcome in! Have you practised much yoga before, or is this fairly new for you?" },
+      { "speaker": "Student", "text": "I've done a bit, mostly online. My lower back is a little stiff from travelling." },
+      { "speaker": "Coach", "text": "Gotcha, thanks for letting me know. No pressure at all today—just take things at your own pace." },
+      { "speaker": "Coach", "text": "I'll pop a couple of blocks near your mat in case you need a bit of extra support." }
+    ],
+    "us_comparison": "Người Mỹ thường dùng 'you guys' khi chào nhóm và 'grab some blocks'; người Úc/Anh hay dùng 'Gotcha' (mình hiểu rồi), 'fairly new', và 'pop a couple of blocks' (đặt nhẹ vài cục gạch).",
+    "key_chunks": [
+      { "phrase": "any tight spots or injuries", "meaning_vi": "có vùng nào bị căng cứng hay chấn thương không", "native_tip": "Dùng 'tight spots' nghe nhẹ nhàng, gần gũi hơn từ y khoa." },
+      { "phrase": "take things at your own pace", "meaning_vi": "cứ tập theo nhịp riêng của bạn", "native_tip": "Câu trấn an học viên rất chuẩn mực của yoga coach." },
+      { "phrase": "pop a couple of blocks near your mat", "meaning_vi": "đặt sẵn vài cục gạch cạnh thảm cho bạn", "native_tip": "'Pop' trong tiếng Anh-Úc nghĩa là đặt/để nhẹ một vật gì đó." }
+    ]
+  },
+  {
+    "id": "yoga_coach_02",
+    "track": "yoga",
+    "role": "Yoga Coach",
+    "level": "B1",
+    "accent_focus": "en-GB",
+    "title_vi": "Hô khẩu lệnh tư thế & điều phối hơi thở (Flow)",
+    "context": "Hướng dẫn học viên chuyển từ tư thế Chó úp mặt sang thư giãn.",
+    "dialogue": [
+      { "speaker": "Coach", "text": "Take a nice, deep inhale through your nose, and as you exhale, soften your shoulders away from your ears." },
+      { "speaker": "Coach", "text": "Go ahead and bend your knees generously if your hamstrings feel tight—there's no need to force your heels down." },
+      { "speaker": "Coach", "text": "Whenever you need a breather, feel free to ease down into Child's Pose and reconnect with your breath." }
+    ],
+    "us_comparison": "Mỹ hay hô ngắn 'Drop your shoulders / Take a break', còn Anh-Úc dùng động từ làm mềm như 'soften', 'ease down', và 'need a breather' (nghỉ lấy hơi).",
+    "key_chunks": [
+      { "phrase": "soften your shoulders away from your ears", "meaning_vi": "thả lỏng vai xuôi xuống, tách khỏi tai", "native_tip": "'Soften' là từ khóa vàng trong Yoga thay cho 'relax' lặp đi lặp lại." },
+      { "phrase": "bend your knees generously", "meaning_vi": "chùng gối thoải mái một chút", "native_tip": "'Generously' giúp học viên không ngại việc co gối khi gân kheo cứng." },
+      { "phrase": "whenever you need a breather", "meaning_vi": "bất cứ khi nào bạn cần nghỉ lấy hơi", "native_tip": "Cách nói cực kỳ bản địa Anh-Úc thay cho 'rest'." }
+    ]
+  },
+  {
+    "id": "life_smalltalk_01",
+    "track": "life",
+    "role": "Everyday Life",
+    "level": "A2+",
+    "accent_focus": "en-AU",
+    "title_vi": "Bắt chuyện tự nhiên & gợi ý quán ăn địa phương",
+    "context": "Gặp lại một khách quen người Úc ở Đà Nẵng và hỏi thăm cuối tuần.",
+    "dialogue": [
+      { "speaker": "User", "text": "Hey! Long time no see. How's your week been treating you?" },
+      { "speaker": "Friend", "text": "Not too bad at all! Bit flat out with work, honestly. Are you up to much this weekend?" },
+      { "speaker": "User", "text": "Nothing major, just taking it easy with the family. By the way, if you're keen on good local food, you've got to check out this spot near the river." },
+      { "speaker": "Friend", "text": "Oh brilliant, send me the pin—sounds like a plan!" }
+    ],
+    "us_comparison": "Người Mỹ hay nói 'I've been super busy' và 'What are you up to?'; người Úc dùng 'flat out' (bận tối mắt), 'keen on' (thích/hứng thú), và 'brilliant' (tuyệt quá).",
+    "key_chunks": [
+      { "phrase": "How's your week been treating you?", "meaning_vi": "Tuần này của bạn thế nào?", "native_tip": "Hỏi thăm tự nhiên và có cảm xúc hơn 'How are you?'." },
+      { "phrase": "Are you up to much this weekend?", "meaning_vi": "Cuối tuần này bạn có kế hoạch gì nhiều không?", "native_tip": "Câu hỏi mở kinh điển của người Anh-Úc." },
+      { "phrase": "you've got to check out...", "meaning_vi": "bạn nhất định phải ghé thử...", "native_tip": "Dùng khi giới thiệu quán ăn, địa điểm." }
+    ]
+  },
+  {
+    "id": "life_reschedule_01",
+    "track": "life",
+    "role": "Everyday Life",
+    "level": "B1",
+    "accent_focus": "en-GB",
+    "title_vi": "Dời lịch hẹn & từ chối khéo không làm mất lòng",
+    "context": "Cần dời cuộc hẹn cà phê buổi chiều sang sáng hôm sau vì có việc đột xuất.",
+    "dialogue": [
+      { "speaker": "User", "text": "Hi Sarah, so sorry to mess you around, but something urgent just popped up at the roastery." },
+      { "speaker": "User", "text": "Would it be alright if we pushed our catch-up back to tomorrow morning instead?" },
+      { "speaker": "Friend", "text": "Oh, no dramas at all! Tomorrow morning actually suits me better. Shall we say 9-ish?" },
+      { "speaker": "User", "text": "9-ish works perfectly. Thanks so much for being flexible—first coffee's on me!" }
+    ],
+    "us_comparison": "Người Mỹ hay nói 'reschedule' và 'around 9'; người Anh-Úc hay nói 'mess you around' (làm phiền/thay đổi giờ của bạn), 'catch-up' (buổi gặp tán gẫu), và gắn '-ish' sau giờ ('9-ish' = tầm 9 giờ).",
+    "key_chunks": [
+      { "phrase": "sorry to mess you around", "meaning_vi": "xin lỗi vì làm lỡ kế hoạch của bạn", "native_tip": "Cách xin lỗi rất thật lòng và bản địa khi phải đổi hẹn." },
+      { "phrase": "pushed our catch-up back to...", "meaning_vi": "dời buổi gặp của tụi mình sang...", "native_tip": "'Push back' = dời lịch về sau." },
+      { "phrase": "first coffee's on me", "meaning_vi": "ly cà phê đầu mình mời nhé", "native_tip": "Cách cảm ơn nhẹ nhàng, tạo thiện cảm." }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+name = "life-coach-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[ai]
+binding = "AI"
+
+[[r2_buckets]]
+binding = "AUDIO_BUCKET"
+bucket_name = "english-coach-audio"

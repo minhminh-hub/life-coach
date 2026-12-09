@@ -1,0 +1,52 @@
+# HANDOFF — Life Coach (dành cho Gemini / dev tiếp theo)
+
+## Tình trạng (09/12/2026)
+- **Khung ứng dụng** (`src/App.jsx`, `src/shell/`): chọn hồ sơ (Minh, Nhung) → trang chủ lưới module → mở module.
+- **Module English** (`src/modules/english/`): ĐÃ xong. Danh sách bài lọc Track/Role → 3 tab (Đọc & Nghe, Chunks + shadowing + SM-2, Roleplay AI).
+- **Database**: Supabase project RIÊNG `english-coach` (ref `osmuejfpaozcgkknndkm`, Singapore; tên project có thể đổi thành Life Coach trong Dashboard). Có `profiles` (dùng chung), `en_lessons`, `en_chunks`, `en_progress`, đã nạp 8 bài, 24 chunks, 2 profile. SQL gốc ở `supabase/migrations/`.
+- **Worker** (`worker/`): ĐÃ viết, CHƯA deploy. Route: `/api/english/stt` (Whisper), `/api/english/roleplay` (Llama), `/api/audio/<key>` (MP3 từ R2).
+- **Audio MP3** (`scripts/english_seed_audio.py`): ĐÃ viết, CHƯA chạy. Khi chưa có MP3 app đọc bằng giọng trình duyệt (en-AU/en-GB nếu máy có).
+
+## Quy tắc bắt buộc
+1. Project Supabase này KHÔNG liên quan app bán hàng/nhân sự Minbrew (`minbrew-app` là dữ liệu thật của quán — không bao giờ trỏ vào đó).
+2. Frontend chỉ dùng khoá **anon/publishable** (`.env`). KHÔNG đưa `service_role` key vào frontend hay commit lên Git.
+3. Gemini không cần kết nối Supabase: chỉ sửa code. Đổi DB → viết file SQL vào `supabase/migrations/`, Minh dán vào SQL Editor (hoặc nhờ Claude chạy).
+4. Bảng của mỗi module có tiền tố riêng (`en_`, ...). `profiles` là bảng chung — chỉ thêm cột, không đổi/xoá cột hiện có.
+5. Thêm/sửa bài English: sửa `seed/english/scenarios.json`, sinh lại `supabase/seed/english.sql` (upsert theo `id` và `(lesson_id, phrase)`), chạy trong SQL Editor.
+6. Giao diện tiếng Việt, mobile-first, Tailwind; nội dung English luôn kèm đối chiếu US.
+
+## Cấu trúc
+```
+src/App.jsx                       khung: profile → Home → module
+src/shell/                        ProfilePicker, Home (lưới module)
+src/shared/supabase.js            client Supabase, URL Worker (API), audioSrc
+src/modules/index.js              ĐĂNG KÝ MODULE (thêm 1 dòng = thêm 1 thẻ trên Home)
+src/modules/english/              EnglishModule.jsx, components/, lib/ (sm2, speech, tables)
+worker/src/index.js               API chung; route theo module: /api/<module>/...
+scripts/english_seed_audio.py     edge-tts → R2 → ghi audio_url
+seed/english/scenarios.json       bài học gốc
+supabase/migrations/, supabase/seed/
+```
+
+## Thêm module mới (ví dụ `fitness`)
+1. Viết migration `supabase/migrations/YYYYMMDD_NN_fitness.sql` với bảng `fit_*` (RLS + GRANT).
+2. Tạo `src/modules/fitness/FitnessModule.jsx` nhận `{ profile, onExit }`.
+3. Thêm 1 mục vào `src/modules/index.js` (id, name, desc, icon, `lazy(() => import(...))`).
+4. Nếu cần AI/âm thanh: thêm route `/api/fitness/...` trong `worker/src/index.js`.
+
+## Biến môi trường (.env, xem .env.example)
+`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_URL` (URL Worker; trống = chạy chế độ trình duyệt, Roleplay tắt).
+
+## Triển khai
+1. Worker: `cd worker && npx wrangler r2 bucket create english-coach-audio && npx wrangler deploy` → URL `https://life-coach-api.<tên>.workers.dev`.
+2. Cloudflare Pages: nối repo GitHub này, build `npm run build`, output `dist`, đặt 3 biến môi trường (`VITE_API_URL` = URL Worker).
+3. (Tuỳ chọn) chạy `scripts/english_seed_audio.py` trên MacBook để có MP3 giọng Úc/Anh.
+
+## Việc nên làm tiếp (module English)
+1. Thêm 10–20 bài mới cho từng track (đặc biệt Yoga và vai Coffee còn thiếu: Cashier, Consultant).
+2. Màn hình "Ôn hôm nay": gom chunk `next_review_at <= now()` của profile xuyên mọi bài.
+3. Chấm phát âm chịu lỗi nhỏ (Levenshtein) thay vì khớp tuyệt đối.
+4. Nguồn mở rộng (Common Voice en-AU, BBC 6 Minute English, ABC/SBS) → chuyển thành scenarios.json cùng định dạng.
+
+## Prompt mẫu cho Gemini
+> Đọc HANDOFF.md và toàn bộ repo. Làm tiếp việc số 1 trong "Việc nên làm tiếp". Chỉ sửa code trong repo; nếu cần đổi database thì viết file SQL trong supabase/migrations/ theo quy tắc trong HANDOFF.md, không giả định bạn có quyền truy cập Supabase. Giữ nguyên phong cách UI hiện tại.
