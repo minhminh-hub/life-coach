@@ -38,7 +38,7 @@ supabase/migrations/, supabase/seed/
 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_URL` (URL Worker; trống = chạy chế độ trình duyệt, Roleplay tắt).
 
 ## Triển khai
-1. Worker: `cd worker && npx wrangler r2 bucket create english-coach-audio && npx wrangler deploy` → URL `https://life-coach-api.<tên>.workers.dev`.
+1. Worker: `cd worker && npx wrangler deploy` (R2 là tuỳ chọn: bật R2 trong Dashboard, tạo bucket `english-coach-audio`, bỏ comment trong wrangler.toml) → URL `https://life-coach-api.<tên>.workers.dev`.
 2. Cloudflare Pages: nối repo GitHub này, build `npm run build`, output `dist`, đặt 3 biến môi trường (`VITE_API_URL` = URL Worker).
 3. (Tuỳ chọn) chạy `scripts/english_seed_audio.py` trên MacBook để có MP3 giọng Úc/Anh.
 

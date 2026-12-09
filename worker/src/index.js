@@ -64,6 +64,7 @@ Return ONLY valid JSON: {"reply":"...","native_upgrade":"...","tip_vi":"..."}`;
 
     // 3) Stream MP3 từ R2 (dùng chung các module)
     if (request.method === "GET" && url.pathname.startsWith("/api/audio/")) {
+      if (!env.AUDIO_BUCKET) return new Response("R2 chưa được bật", { status: 404, headers: cors });
       const key = decodeURIComponent(url.pathname.replace("/api/audio/", ""));
       const obj = await env.AUDIO_BUCKET.get(key);
       if (!obj) return new Response("Audio not found", { status: 404, headers: cors });

@@ -5,6 +5,8 @@ compatibility_date = "2026-01-01"
 [ai]
 binding = "AI"
 
-[[r2_buckets]]
-binding = "AUDIO_BUCKET"
-bucket_name = "english-coach-audio"
+# Bật R2 trong Cloudflare Dashboard (cần thẻ thanh toán, gói miễn phí 10GB), tạo bucket
+# "english-coach-audio" rồi bỏ comment 3 dòng dưới để phát MP3 từ R2:
+# [[r2_buckets]]
+# binding = "AUDIO_BUCKET"
+# bucket_name = "english-coach-audio"
