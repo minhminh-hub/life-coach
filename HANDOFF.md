@@ -52,3 +52,8 @@ supabase/migrations/, supabase/seed/
 
 ## Prompt mẫu cho Gemini
 > Đọc HANDOFF.md và toàn bộ repo. Làm tiếp việc số 1 trong "Việc nên làm tiếp". Chỉ sửa code trong repo; nếu cần đổi database thì viết file SQL trong supabase/migrations/ theo quy tắc trong HANDOFF.md, không giả định bạn có quyền truy cập Supabase. Giữ nguyên phong cách UI hiện tại.
+
+## Giọng đọc chuẩn (TTS)
+- Worker `GET /api/tts?text=&accent=en-AU|en-GB&voice=f|m` dùng `@cf/deepgram/aura-2-en` (MP3), cache bằng `caches.default` nên mỗi câu chỉ tính phí 1 lần (~$0.03/1000 ký tự; tối đa 400 ký tự/câu).
+- Giọng: AU = theia (nữ) / hyperion (nam); UK = pandora (nữ) / draco (nam). Đổi trong `VOICES` ở `worker/src/index.js`.
+- App (`speech.js` → `speak()`) gọi giọng này trước, lỗi thì tự quay về giọng trình duyệt. Không cần R2 hay script edge-tts nữa.
