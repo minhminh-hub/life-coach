@@ -2,6 +2,15 @@
 // https://developers.cloudflare.com/workers-ai/models/ rồi sửa 2 dòng dưới (bản "-fast" vẫn được giữ).
 const LLM_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const STT_MODEL = "@cf/openai/whisper-large-v3-turbo";
+const TTS_MODEL = "@cf/deepgram/aura-2-en"; // giọng người thật; $0.03 / 1000 ký tự, nên có cache bên dưới
+
+// Giọng theo accent: f = nữ, m = nam. Đổi tên ở đây nếu muốn giọng khác
+// (danh sách: https://developers.cloudflare.com/workers-ai/models/aura-2-en/)
+const VOICES = {
+  "en-AU": { f: "theia", m: "hyperion" },
+  "en-GB": { f: "pandora", m: "draco" },
+};
+const TTS_MAX_CHARS = 400;
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -27,16 +36,16 @@ function parseJsonLoose(text) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
-      return await handle(request, env);
+      return await handle(request, env, ctx);
     } catch (e) {
       return Response.json({ error: String(e?.message || e) }, { status: 500, headers: cors });
     }
   },
 };
 
-async function handle(request, env) {
+async function handle(request, env, ctx) {
   {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(request.url);
@@ -50,6 +59,41 @@ async function handle(request, env) {
         language: "en",
       });
       return Response.json({ text: (r.text || "").trim() }, { headers: cors });
+    }
+
+    // 1b) Giọng đọc chuẩn (Aura-2). GET để trình duyệt/Cloudflare cache lại: cùng câu + giọng chỉ tính phí 1 lần
+    if (request.method === "GET" && url.pathname === "/api/tts") {
+      const text = (url.searchParams.get("text") || "").trim().slice(0, TTS_MAX_CHARS);
+      const accent = url.searchParams.get("accent") === "en-GB" ? "en-GB" : "en-AU";
+      const gender = url.searchParams.get("voice") === "m" ? "m" : "f";
+      if (!text) return new Response("Thiếu text", { status: 400, headers: cors });
+
+      const cacheKey = new Request(
+        `${url.origin}/api/tts?accent=${accent}&voice=${gender}&text=${encodeURIComponent(text)}`
+      );
+      const cache = caches.default;
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+
+      const out = await env.AI.run(TTS_MODEL, {
+        text,
+        speaker: VOICES[accent][gender],
+        encoding: "mp3",
+      });
+      let body;
+      if (out instanceof ReadableStream || out instanceof ArrayBuffer) {
+        body = await new Response(out).arrayBuffer();
+      } else if (out && typeof out === "object" && out.audio) {
+        const bin = atob(out.audio);
+        body = Uint8Array.from(bin, (c) => c.charCodeAt(0)).buffer;
+      } else {
+        throw new Error("TTS trả về định dạng không nhận ra");
+      }
+      const res = new Response(body, {
+        headers: { ...cors, "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=31536000, immutable" },
+      });
+      ctx.waitUntil(cache.put(cacheKey, res.clone()));
+      return res;
     }
 
     // 2) [english] AI Roleplay

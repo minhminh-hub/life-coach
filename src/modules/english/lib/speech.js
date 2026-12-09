@@ -29,10 +29,34 @@ export function hasVoice(lang) {
   return !!v && v.lang.replace("_", "-") === lang;
 }
 
-export function speak(text, lang = "en-AU", rate = 1) {
+let currentAudio = null;
+
+// Giọng chuẩn từ Worker (Aura-2). Lỗi hoặc chưa có Worker thì trả false để dùng giọng trình duyệt.
+function playServerVoice(text, lang, rate, voice) {
+  return new Promise((resolve) => {
+    if (!API) return resolve(false);
+    const q = new URLSearchParams({ text, accent: lang, voice });
+    const a = new Audio(`${API}/api/tts?${q}`);
+    a.playbackRate = rate; // giữ nguyên cao độ khi chậm lại
+    currentAudio = a;
+    let started = false;
+    a.onplaying = () => (started = true);
+    a.onended = () => resolve(true);
+    a.onerror = () => resolve(started);
+    a.play().catch(() => resolve(false));
+  });
+}
+
+// voice: "f" (nữ) | "m" (nam)
+export async function speak(text, lang = "en-AU", rate = 1, voice = "f") {
+  stopSpeaking();
+  if (await playServerVoice(text, lang, rate, voice)) return;
+  await browserSpeak(text, lang, rate);
+}
+
+function browserSpeak(text, lang, rate) {
   return new Promise((resolve) => {
     if (!("speechSynthesis" in window)) return resolve();
-    window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     u.rate = rate;
@@ -45,6 +69,11 @@ export function speak(text, lang = "en-AU", rate = 1) {
 }
 
 export function stopSpeaking() {
+  if (currentAudio) {
+    currentAudio.onended = currentAudio.onerror = null;
+    currentAudio.pause();
+    currentAudio = null;
+  }
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 

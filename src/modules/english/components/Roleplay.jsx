@@ -39,7 +39,7 @@ export default function Roleplay({ lesson, profile }) {
       const d = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
       setMessages((m) => [...m, { who: "ai", text: d.reply, upgrade: d.native_upgrade, tip: d.tip_vi }]);
-      speak(d.reply, accent, 1);
+      speak(d.reply, accent, 1, "m");
     } catch (e) {
       setError("AI chưa trả lời được, thử lại nhé. (" + (e.message || "lỗi") + ")");
     } finally {

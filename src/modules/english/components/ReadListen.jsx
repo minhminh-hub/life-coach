@@ -9,6 +9,9 @@ export default function ReadListen({ lesson }) {
   const stopFlag = useRef(false);
   const audioRef = useRef(null);
   const src = audioSrc(lesson.audio_url);
+  // Mỗi người nói một giọng: người đầu nữ, người thứ hai nam, ...
+  const names = [...new Set(lesson.dialogue.map((d) => d.speaker))];
+  const voiceOf = (i) => (names.indexOf(lesson.dialogue[i].speaker) % 2 === 0 ? "f" : "m");
 
   async function playAll() {
     if (playing) {
@@ -30,7 +33,7 @@ export default function ReadListen({ lesson }) {
     for (let i = 0; i < lesson.dialogue.length; i++) {
       if (stopFlag.current) return;
       setActive(i);
-      await speak(lesson.dialogue[i].text, lesson.accent_focus, rate);
+      await speak(lesson.dialogue[i].text, lesson.accent_focus, rate, voiceOf(i));
     }
     setActive(-1);
     setPlaying(false);
@@ -40,7 +43,7 @@ export default function ReadListen({ lesson }) {
     stopFlag.current = true;
     setPlaying(false);
     setActive(i);
-    await speak(lesson.dialogue[i].text, lesson.accent_focus, rate);
+    await speak(lesson.dialogue[i].text, lesson.accent_focus, rate, voiceOf(i));
     setActive(-1);
   }
 
