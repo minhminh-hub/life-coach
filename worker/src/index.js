@@ -19,6 +19,7 @@ function toBase64(buf) {
 }
 
 function parseJsonLoose(text) {
+  text = String(text);
   try { return JSON.parse(text); } catch {}
   const m = text.match(/\{[\s\S]*\}/);
   if (m) { try { return JSON.parse(m[0]); } catch {} }
@@ -69,8 +70,12 @@ Return ONLY valid JSON: {"reply":"...","native_upgrade":"...","tip_vi":"..."}`;
         ],
         max_tokens: 300,
       });
-      const raw = ai.response || "";
-      const parsed = parseJsonLoose(raw) || { reply: raw.trim(), native_upgrade: "", tip_vi: "" };
+      // Workers AI có thể trả sẵn object (khi model xuất JSON) hoặc chuỗi
+      const raw = ai.response ?? "";
+      const parsed =
+        raw && typeof raw === "object"
+          ? raw
+          : parseJsonLoose(String(raw)) || { reply: String(raw).trim(), native_upgrade: "", tip_vi: "" };
       return Response.json(
         { reply: parsed.reply || "", native_upgrade: parsed.native_upgrade || "", tip_vi: parsed.tip_vi || "" },
         { headers: cors }
