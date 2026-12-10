@@ -62,3 +62,6 @@ supabase/migrations/, supabase/seed/
 - Nguồn: `seed/english/lessons_rich_12.json` (do Gemini soạn). Đã nạp vào Supabase bằng `supabase/seed/english_rich_12.sql` (chạy lại an toàn). Tổng hiện tại: 20 bài.
 - Cột mới `reading_text`, `viet_error_note` trong `en_lessons` (migration `20261210_03`), app hiển thị ở tab Đọc & Nghe.
 - KHÔNG chạy `seed_audio_and_db.py` của Gemini: nó ghi vào bảng cũ `lessons`/`chunks` và cần R2. Muốn thêm bài mới: sửa file JSON rồi tạo file SQL tương tự `english_rich_12.sql`.
+
+## Kế hoạch sản phẩm (đọc trước khi làm tiếp)
+Xem `docs/ENGLISH_PRODUCT_PLAN.md`: nghiên cứu các app khác, thiết kế hệ thống, lộ trình P0–P5, phân vai Minh / M (Gemini) / G (ChatGPT) / C (Claude). Chờ Minh chốt mục 6 trước khi đổi cấu trúc.
