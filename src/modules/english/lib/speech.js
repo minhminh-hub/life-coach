@@ -30,9 +30,10 @@ export function hasVoice(lang) {
 }
 
 let currentAudio = null;
+let speakToken = 0; // mỗi lần speak() là một "lượt"; lượt cũ bị huỷ thì không được phát nữa
 
 // Giọng chuẩn từ Worker (Aura-2). Lỗi hoặc chưa có Worker thì trả false để dùng giọng trình duyệt.
-function playServerVoice(text, lang, rate, voice) {
+function playServerVoice(text, lang, rate, voice, isCurrent) {
   return new Promise((resolve) => {
     if (!API) return resolve(false);
     const q = new URLSearchParams({ text, accent: lang, voice });
@@ -43,14 +44,18 @@ function playServerVoice(text, lang, rate, voice) {
     a.onplaying = () => (started = true);
     a.onended = () => resolve(true);
     a.onerror = () => resolve(started);
-    a.play().catch(() => resolve(false));
+    // Bị lượt mới huỷ (pause) thì play() báo lỗi: coi như xong, KHÔNG được chuyển sang giọng khác
+    a.play().catch(() => resolve(!isCurrent()));
   });
 }
 
 // voice: "f" (nữ) | "m" (nam)
 export async function speak(text, lang = "en-AU", rate = 1, voice = "f") {
   stopSpeaking();
-  if (await playServerVoice(text, lang, rate, voice)) return;
+  const my = ++speakToken;
+  const ok = await playServerVoice(text, lang, rate, voice, () => my === speakToken);
+  // Chỉ dùng giọng trình duyệt khi giọng chuẩn thật sự lỗi và lượt này chưa bị lượt mới / nút dừng huỷ
+  if (ok || my !== speakToken) return;
   await browserSpeak(text, lang, rate);
 }
 
@@ -69,6 +74,7 @@ function browserSpeak(text, lang, rate) {
 }
 
 export function stopSpeaking() {
+  speakToken++; // huỷ mọi lượt đang chờ
   if (currentAudio) {
     currentAudio.onended = currentAudio.onerror = null;
     currentAudio.pause();

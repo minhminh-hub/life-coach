@@ -7,6 +7,7 @@ export default function ReadListen({ lesson }) {
   const [playing, setPlaying] = useState(false);
   const [active, setActive] = useState(-1);
   const stopFlag = useRef(false);
+  const runId = useRef(0); // mỗi lần bấm nghe cả đoạn là một lượt; lượt cũ tự thoát
   const audioRef = useRef(null);
   const src = audioSrc(lesson.audio_url);
   // Mỗi người nói một giọng: người đầu nữ, người thứ hai nam, ...
@@ -15,6 +16,7 @@ export default function ReadListen({ lesson }) {
 
   async function playAll() {
     if (playing) {
+      runId.current++;
       stopFlag.current = true;
       stopSpeaking();
       audioRef.current?.pause();
@@ -23,6 +25,7 @@ export default function ReadListen({ lesson }) {
       return;
     }
     stopFlag.current = false;
+    const myRun = ++runId.current;
     setPlaying(true);
     if (src && audioRef.current) {
       audioRef.current.playbackRate = rate;
@@ -31,15 +34,17 @@ export default function ReadListen({ lesson }) {
       return;
     }
     for (let i = 0; i < lesson.dialogue.length; i++) {
-      if (stopFlag.current) return;
+      if (stopFlag.current || runId.current !== myRun) return;
       setActive(i);
       await speak(lesson.dialogue[i].text, lesson.accent_focus, rate, voiceOf(i));
     }
+    if (runId.current !== myRun) return;
     setActive(-1);
     setPlaying(false);
   }
 
   async function playLine(i) {
+    runId.current++;
     stopFlag.current = true;
     setPlaying(false);
     setActive(i);
