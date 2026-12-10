@@ -51,6 +51,19 @@ export default function ReadListen({ lesson }) {
     <div className="space-y-4 pt-2">
       <p className="text-sm text-stone-600">{lesson.context}</p>
 
+      {lesson.reading_text && (
+        <details className="rounded-2xl bg-white border border-stone-200 p-4">
+          <summary className="text-sm font-medium cursor-pointer">📖 Bài đọc ngắn</summary>
+          <p className="text-sm leading-relaxed mt-2">{lesson.reading_text}</p>
+          <button
+            onClick={() => { stopFlag.current = true; setPlaying(false); speak(lesson.reading_text, lesson.accent_focus, rate, "f"); }}
+            className="mt-3 text-sm text-crema font-medium"
+          >
+            🔊 Nghe bài đọc
+          </button>
+        </details>
+      )}
+
       <div className="flex items-center gap-2">
         <button
           onClick={playAll}
@@ -87,6 +100,13 @@ export default function ReadListen({ lesson }) {
         ))}
         <p className="text-xs text-stone-400">Chạm vào từng câu để nghe lại riêng câu đó.</p>
       </div>
+
+      {lesson.viet_error_note && (
+        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+          <div className="text-xs uppercase tracking-wider text-amber-700 mb-1">Lỗi người Việt hay mắc</div>
+          <p className="text-sm leading-relaxed text-amber-950">{lesson.viet_error_note}</p>
+        </div>
+      )}
 
       {lesson.us_comparison && (
         <div className="rounded-2xl bg-stone-900 text-stone-100 p-4">

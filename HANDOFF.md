@@ -54,6 +54,11 @@ supabase/migrations/, supabase/seed/
 > Đọc HANDOFF.md và toàn bộ repo. Làm tiếp việc số 1 trong "Việc nên làm tiếp". Chỉ sửa code trong repo; nếu cần đổi database thì viết file SQL trong supabase/migrations/ theo quy tắc trong HANDOFF.md, không giả định bạn có quyền truy cập Supabase. Giữ nguyên phong cách UI hiện tại.
 
 ## Giọng đọc chuẩn (TTS)
-- Worker `GET /api/tts?text=&accent=en-AU|en-GB&voice=f|m` dùng `@cf/deepgram/aura-2-en` (MP3), cache bằng `caches.default` nên mỗi câu chỉ tính phí 1 lần (~$0.03/1000 ký tự; tối đa 400 ký tự/câu).
+- Worker `GET /api/tts?text=&accent=en-AU|en-GB&voice=f|m` dùng `@cf/deepgram/aura-2-en` (MP3), cache bằng `caches.default` nên mỗi câu chỉ tính phí 1 lần (~$0.03/1000 ký tự; tối đa 800 ký tự/lần).
 - Giọng: AU = theia (nữ) / hyperion (nam); UK = pandora (nữ) / draco (nam). Đổi trong `VOICES` ở `worker/src/index.js`.
 - App (`speech.js` → `speak()`) gọi giọng này trước, lỗi thì tự quay về giọng trình duyệt. Không cần R2 hay script edge-tts nữa.
+
+## Bài học nạp thêm (12 bài, 60 cụm từ)
+- Nguồn: `seed/english/lessons_rich_12.json` (do Gemini soạn). Đã nạp vào Supabase bằng `supabase/seed/english_rich_12.sql` (chạy lại an toàn). Tổng hiện tại: 20 bài.
+- Cột mới `reading_text`, `viet_error_note` trong `en_lessons` (migration `20261210_03`), app hiển thị ở tab Đọc & Nghe.
+- KHÔNG chạy `seed_audio_and_db.py` của Gemini: nó ghi vào bảng cũ `lessons`/`chunks` và cần R2. Muốn thêm bài mới: sửa file JSON rồi tạo file SQL tương tự `english_rich_12.sql`.

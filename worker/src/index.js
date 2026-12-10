@@ -10,7 +10,7 @@ const VOICES = {
   "en-AU": { f: "theia", m: "hyperion" },
   "en-GB": { f: "pandora", m: "draco" },
 };
-const TTS_MAX_CHARS = 400;
+const TTS_MAX_CHARS = 800;
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
